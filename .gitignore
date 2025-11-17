@@ -35,4 +35,8 @@ hs_err*
 
 .cdsrc-private.json
 
+db.sqlite
+db.sqlite-shm
+db.sqlite-wal
+
 /chart/

@@ -1,7 +1,24 @@
 namespace db.store;
 
-entity Stores {
-    key ID      : Integer;
-        name    : String;
-        address : String;
+using {
+    cuid,
+    managed
+} from '@sap/cds/common';
+using {
+    db.common.Phone   as Phone,
+    db.common.Address as Address
+} from '../common/types';
+using {db.store.Laptops as Laptops} from './laptops';
+
+entity Stores : cuid, managed {
+    name            : String not null;
+    numberOfLaptops : Integer;
+    address         : Address not null;
+    phone           : Phone not null;
 }
+
+entity StoreLaptops : cuid, managed {
+    store  : Association to Stores not null;
+    laptop : Association to Laptops not null;
+}
+
