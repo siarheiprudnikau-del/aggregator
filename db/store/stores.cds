@@ -15,6 +15,8 @@ entity Stores : cuid, managed {
     numberOfLaptops : Integer;
     address         : Address not null;
     phone           : Phone not null;
+
+    laptops: Association to many StoreLaptops on laptops.store = $self;
 }
 
 entity StoreLaptops : cuid, managed {
